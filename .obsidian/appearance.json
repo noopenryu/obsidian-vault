@@ -1,3 +1,10 @@
 {
-  "theme": "moonstone"
+  "theme": "moonstone",
+  "accentColor": "",
+  "nativeMenus": true,
+  "baseFontSizeAction": false,
+  "interfaceFontFamily": "Inter",
+  "monospaceFontFamily": "Cascadia Code",
+  "textFontFamily": "Atkinson Hyperlegible",
+  "baseFontSize": 16
 }
