@@ -11,12 +11,14 @@
             "id": "1af4bd6ca0a92c9b",
             "type": "leaf",
             "state": {
-              "type": "image",
+              "type": "markdown",
               "state": {
-                "file": "Assets/Images/Pasted image 20260712215517.png"
+                "file": "Computer Science/Operating System/Fundamental to Virtual Memory.md",
+                "mode": "source",
+                "source": false
               },
-              "icon": "lucide-image",
-              "title": "Pasted image 20260712215517"
+              "icon": "lucide-file",
+              "title": "Fundamental to Virtual Memory"
             }
           }
         ]
@@ -183,9 +185,11 @@
   },
   "active": "1af4bd6ca0a92c9b",
   "lastOpenFiles": [
+    "Assets/Images/Pasted image 20260712215517.png",
+    "Computer Science/Operating System/Fundamental to Virtual Memory.md",
+    "Computer Science/Operating System",
     "Computer Science/Programming Language/Java/Volatile Keyword in Java.md",
     "git.md",
-    "Assets/Images/Pasted image 20260712215517.png",
     "Assets/Images/Pasted image 20260712214648.png",
     "README.md",
     "you.md",
@@ -223,7 +227,6 @@
     "Computer Science/Programming Language/Java/Concurrency/Future vs CompletableFuture.md",
     "Computer Science/System Design",
     "Computer Science/Programming Language/Java/Concurrency",
-    "Computer Science/Programming Language/Java",
-    "Computer Science/Database/PostgreSQL"
+    "Computer Science/Programming Language/Java"
   ]
 }
