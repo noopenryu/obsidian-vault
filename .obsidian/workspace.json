@@ -4,21 +4,19 @@
     "type": "split",
     "children": [
       {
-        "id": "0efbe74b361c81ee",
+        "id": "944e687bd6a6caab",
         "type": "tabs",
         "children": [
           {
-            "id": "764445ba240f7861",
+            "id": "1af4bd6ca0a92c9b",
             "type": "leaf",
             "state": {
-              "type": "markdown",
+              "type": "image",
               "state": {
-                "file": "Computer Science/Programming Language/Java/Volatile Keyword in Java.md",
-                "mode": "source",
-                "source": false
+                "file": "Assets/Images/Pasted image 20260712215517.png"
               },
-              "icon": "lucide-file",
-              "title": "Volatile Keyword in Java"
+              "icon": "lucide-image",
+              "title": "Pasted image 20260712215517"
             }
           }
         ]
@@ -183,20 +181,25 @@
       "bases:Create new base": false
     }
   },
-  "active": "e271a9ed291b0535",
+  "active": "1af4bd6ca0a92c9b",
   "lastOpenFiles": [
+    "Computer Science/Programming Language/Java/Volatile Keyword in Java.md",
+    "git.md",
+    "Assets/Images/Pasted image 20260712215517.png",
+    "Assets/Images/Pasted image 20260712214648.png",
+    "README.md",
+    "you.md",
+    "Untitled.base",
+    "Pasted image 20260712214452.png",
     "Computer Science/Database/PostgreSQL/PostgreSQL Locks.md",
     "Computer Science/Database/PostgreSQL/Multi-version Control Concurrency (MVCC).md",
     "Computer Science/Compression/Compression Beginner.md",
     "Computer Science/Flynn's Taxanomy.md",
-    "Untitled.base",
-    "Computer Science/Programming Language/Java/Volatile Keyword in Java.md",
     "Assets/Images/Pasted image 20260712154005.png",
     "Assets/Untitled.md",
     "Assets/Images",
     "Assets",
     "Pasted image 20260712153942.png",
-    "you.md",
     "Untitled 1.md",
     "Computer Science/Interview/OAuth 2.0 & OpenID Connect (OIDC).md",
     "Computer Science/Interview/Untitled.md",
@@ -205,7 +208,6 @@
     "Computer Science/System Design/Resilience in Distributed System.md",
     "Computer Science/System Design/Rate Limiting.md",
     "Pasted image 20260625000623.png",
-    "Untitled.md",
     "Pasted image 20260625000637.png",
     "Pasted image 20260625000630.png",
     "Pasted image 20260625000628.png",
@@ -216,7 +218,6 @@
     "Computer Science/Compression",
     "Computer Science/AI",
     "2026-06-06.md",
-    "README.md",
     "Computer Science/Database/Untitled.md",
     "Computer Science/Programming Language/Java/Concurrency/Java Thread Modelling & LifeCycle.md",
     "Computer Science/Programming Language/Java/Concurrency/Future vs CompletableFuture.md",
