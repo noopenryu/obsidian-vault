@@ -1,7 +1,7 @@
 ### 1. Cache Coherence in Multi-Processor Architecture
 ![[Pasted image 20260712215517.png]]
 In multi-threaded application, application can have multi-thread that operate on `non-volatile` (shared) variables, each thread may copy the variables from main memory (DRAM) into their caches (L2 Cache, CPU Registers) while working on them for performances reason. If your server contains more than 1 CPU (multi-processor) then each threads can execute on different CPU. So that each thread may copy the shared variables on main memory (DRAM) into their cache (L2/L1 Cache / CPU Registers)
-```
+```java
 public class ShareVar {
 	public int counter = 0;
 }
@@ -12,7 +12,7 @@ Example:
 3. That problem called as "Visibility Problem"
 ### 2. Java Volatile Keyword
 The Java `volatile` keyword intended to address **visibility problem** . So every write to the `volatile` variable will be written back to main memory immediately also for the read will be read directly from main memory.
-```
+```java
 public class ShareVar {
 	public volatile int counter = 0;
 }
@@ -21,9 +21,81 @@ public class ShareVar {
 - In scenario above, then after thread-1 modifies value of `counter` then thread-2 can read it because both write and read are directly update and read back from main memory alter their cache.
 - However, if both thread-1 and thread-2 modifies variables this can lead to **race condition** because the `volatile` keyword only ensure the **visibility** without providing **mutual exclusion** .
 ### 3. Volatile Visibility Guarantee
-- Actually, the visibility guarantee of `volatile` is 
+Actually, the visibility guarantee of `volatile` is goes beyond the `volatile`keyword itself. The visibility guarantee is as follows:
+- If thread-a write to a `volatile` variable and thread-b subsequently reads the same volatile variable then all variable visible to thread-a before writing `volatile` variable, will also be visible for thread-b after it has read the `volatile` variable.
+- If thread-a reads a `volatile`variable, then all variables visible for **thread-a** when reading the `volatile`variable will also re-read from main memory.
+Written `volatile`variable visibility guarantee examples:
+```java
+public class WriteVolatileVisibibilityGuarantee {
+	private int years;
+	private int months;
+	private volatile int days;
+	
+	public void update(int years, int months, int days) {
+		this.years = years;
+		this.months = months;
+		this.days = days;
+	}
+}
+```
+- The `update`method write three variables, of which only `days` is volatile.
+- The full `volatile`visibility guarantee means, that when a value is written to `days`, then all variables visible to thread are also written to main memory. That means, that when a value is written to `days`, the values of `years` and `months` are also written to main memory.
+Read `volatile` variables and other variables we could use visibility guarantee to `non-volatile`variable can be re-read from main memory:
+```java
+public class ReadVolatileVisibilityGuarantee {
+	private int years;
+	private int months;
+	private volatile int days;
+	
+	public int totalDays() {
+		int total = this.days;
+		total += months * 30;
+		total += years * 356;
+		return total;
+	}
+}
+```
+- Notices the method `totalDays()` method execute, it's start by read `volatile` days variables into `total` variable. When reading the value of `days` , the value of `months` and `years` are also read into from main memory. Therefore you are guarantee to see the latest values of `days`,`months`,`years` with above read sequence.
 ### 4. Instruction Re-ordering Challenges
+The JVM and the CPU are allowed to re-order instructions in the program for performances reason, as long as **semantic meaning** of the instructions remain the same. For instance, look the following instructions:
+```java
+int a = 1;
+int b = 1;
 
+a++;
+b++;
+```
+The instructions above could **reordered** to be the following sequence without losing the semantic meaning of the program:
+```java
+int a = 1;
+a++;
+
+int b = 1;
+b++;
+```
+However, instructions reordering presents a challenges when one of variable is `volatile`variable. Look at back to earlier examples:
+```java
+public class ShareVar {
+	private int years;
+	private int months;
+	private volatile int days;
+	
+	private void update(int years, int months, int days) {
+		this.years = years;
+		this.months = months;
+		this.days = days;
+	}
+}
+```
+Once the `update` method write values to to `days`, the newly written to `years`and `months` are also written to main memory. But, what if the JVM reordered the instructions, like this:
+```java
+public void update(int years, int months, int days) {
+	this.days = days;
+	this.months = months;
+	this.years = years;
+}
+```
+The values of `months` and `years` are still written to main memory when the `days` variable is modified, but this time it happen before the new values of 
 ### 5. Happens-Before Guarantee
 ### 6. Performance considerations of `volatile`
 
