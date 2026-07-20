@@ -164,13 +164,23 @@
               "icon": "lucide-list",
               "title": "Outline of Multi-version Control Concurrency (MVCC)"
             }
+          },
+          {
+            "id": "19fd112b3f6a9b9e",
+            "type": "leaf",
+            "state": {
+              "type": "git-view",
+              "state": {},
+              "icon": "git-pull-request",
+              "title": "Source Control"
+            }
           }
-        ]
+        ],
+        "currentTab": 5
       }
     ],
     "direction": "horizontal",
-    "width": 300,
-    "collapsed": true
+    "width": 300
   },
   "left-ribbon": {
     "hiddenItems": {
@@ -180,15 +190,19 @@
       "daily-notes:Open today's daily note": false,
       "templates:Insert template": false,
       "command-palette:Open command palette": false,
-      "bases:Create new base": false
+      "bases:Create new base": false,
+      "obsidian-git:Open Git source control": false
     }
   },
   "active": "1af4bd6ca0a92c9b",
   "lastOpenFiles": [
+    "Computer Science/Programming Language/Java/JEP 519 - Compact Object Headers.md",
+    "Computer Science/Programming Language/Java/Volatile Keyword in Java.md",
+    "fa.md",
+    "Untitled.md",
     "Computer Science/Operating System/Fundamental to Virtual Memory.md",
     "Assets/Images/Pasted image 20260712215517.png",
     "Computer Science/Operating System",
-    "Computer Science/Programming Language/Java/Volatile Keyword in Java.md",
     "git.md",
     "Assets/Images/Pasted image 20260712214648.png",
     "README.md",
@@ -204,7 +218,6 @@
     "Assets/Images",
     "Assets",
     "Pasted image 20260712153942.png",
-    "Untitled 1.md",
     "Computer Science/Interview/OAuth 2.0 & OpenID Connect (OIDC).md",
     "Computer Science/Interview/Untitled.md",
     "Computer Science/Interview/SSO, OAuth and OIDC.md",

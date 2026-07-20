@@ -11,7 +11,7 @@ Example:
 2. Thread-1 increment the `counter` variable and both thread-1 and thread-2 may read the `counter` variable time to time. But `counter` variable is not declared with `volatile`, so there no guarantee that value of the `counter` var is written from cache of CPU back to main memory. This means, that the `counter` var value in the CPU register may not be the same as in main memory.
 3. That problem called as "Visibility Problem"
 ### 2. Java Volatile Keyword
-The Java `volatile` keyword intended to address **visibility problem** . So every write to the `volatile` variable will be written back to main memory immediately also for the read will be read directly from main memory.
+The Java `volatile` keyword intended to address **visibility problem** . So every write to the `volatile`variable will be visible for other threads and other threads also visible for read latest change by other threads.
 ```java
 public class ShareVar {
 	public volatile int counter = 0;
@@ -57,7 +57,7 @@ public class ReadVolatileVisibilityGuarantee {
 ```
 - Notices the method `totalDays()` method execute, it's start by read `volatile` days variables into `total` variable. When reading the value of `days` , the value of `months` and `years` are also read into from main memory. Therefore you are guarantee to see the latest values of `days`,`months`,`years` with above read sequence.
 ### 4. Instruction Re-ordering Challenges
-The JVM and the CPU are allowed to re-order instructions in the program for performances reason, as long as **semantic meaning** of the instructions remain the same. For instance, look the following instructions:
+The **JVM, Compiler, Hardware/CPU Compiler** are allowed to re-order instructions in the program for performances reason, as long as **semantic meaning** of the instructions remain the same. For instance, look the following instructions:
 ```java
 int a = 1;
 int b = 1;
@@ -65,7 +65,7 @@ int b = 1;
 a++;
 b++;
 ```
-The instructions above could **reordered** to be the following sequence without losing the semantic meaning of the program:
+The instructions above could **re-ordered** to be the following sequence without losing the semantic meaning of the program:
 ```java
 int a = 1;
 a++;
@@ -87,7 +87,7 @@ public class ShareVar {
 	}
 }
 ```
-Once the `update` method write values to to `days`, the newly written to `years`and `months` are also written to main memory. But, what if the JVM reordered the instructions, like this:
+Once the `update` method write values to to `days`, the newly written to `years`and `months` are also visible for other threads (the visibility to other threads not meaning it's must written to main memory). But, what if the JVM re-ordering the instructions, like this:
 ```java
 public void update(int years, int months, int days) {
 	this.days = days;
@@ -95,14 +95,18 @@ public void update(int years, int months, int days) {
 	this.years = years;
 }
 ```
-The values of `months` and `years` are still written to main memory when the `days` variable is modified, but this time it happen before the new values of 
-### 5. Happens-Before Guarantee
+The values of `months` and `years` are modified when the `days` variable is modified, but this may not visible for other threads because it's happen after we modify value of `volatile` variable.
+### 5. Java Volatile Happens-Before Guarantee
+To address the instruction re-ordering, Java `volatile` keyword gives a **happen-before** guarantee in addition to visibility guarantee with below:
+- Read from and write to other variables **cannot be re-ordering** to occur after a write to **volatile** variable, if reads/writes originally occurs before the write to the `volatile`variable. This guarantee that if other thread are visible change of `votatile` variable will also visible for which data has written **happen-before** volatile variable modified.
+- Read from and write to other variables **cannot be re-ordering** to occurs before a read to **volatile** variable if the originally reads/writes occurred after the `volatile`variables. This **guarantee** only which read/write action that after `volatile` read can visible to change has been update in other thread modified `volatile` variable.
+Volatile keyword are only ensure about visibility and ordering.
 ### 6. Performance considerations of `volatile`
-
-
+Using `volatile`variables are prevent the JIT/Compiler/Hardware re-order instruction to optimization performances.
 
 ## Reference
 1. [Baeldung - Java Volatile Keyword](https://www.baeldung.com/java-volatile)
 2. [Jenkov - Java Volatile Keyword](https://jenkov.com/tutorials/java-concurrency/volatile.html)
 3. [Volatile piggybacking](https://stackoverflow.com/questions/8769570/volatile-piggyback-is-this-enough-for-visiblity)
-4. 
+4. [Volatile and Memory Barrier](https://jpbempel.github.io/2015/05/26/volatile-and-memory-barriers.html)
+5. 
