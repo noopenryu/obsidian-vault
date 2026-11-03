@@ -1,0 +1,14 @@
+---
+layout: default
+---
+<article class="note">
+  <a class="back-link" href="{{ '/' | relative_url }}">← All notes</a>
+  <header class="note-header">
+    <p class="eyebrow">{{ page.topic | escape }}</p>
+    <h1>{{ page.title | escape }}</h1>
+    <a class="source-link" href="https://github.com/{{ site.repository }}/blob/main/{{ page.source_path | uri_escape | escape }}">View source ↗</a>
+  </header>
+  <div class="prose">
+    {% if page.empty %}<p class="empty-note">A page for a future thought. This note is still waiting to be written.</p>{% else %}{{ content }}{% endif %}
+  </div>
+</article>

@@ -1,0 +1,29 @@
+title: Engineering Notes
+description: A working notebook on computer science, systems, and software engineering.
+url: https://noopenryu.github.io
+baseurl: /obsidian-vault
+repository: noopenryu/obsidian-vault
+lang: en
+timezone: Asia/Ho_Chi_Minh
+markdown: kramdown
+highlighter: rouge
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+  hard_wrap: false
+exclude:
+  - .obsidian
+  - .github
+  - .bundle
+  - vendor
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - scripts
+  - AGENTS.md
+  - Dockerfile
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default

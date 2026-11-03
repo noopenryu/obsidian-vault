@@ -1,0 +1,32 @@
+---
+title: The notebook
+---
+<section class="intro">
+  <p class="eyebrow">Computer science & software engineering</p>
+  <h1>Ideas worth<br><span>coming back to.</span></h1>
+  <p class="intro-description">Notes from learning, building, and figuring things out. A growing collection of concepts, references, and connections.</p>
+  <div class="collection-meta"><span>{{ site.notes | size }} notes</span><span>{{ site.topics | size }} topics</span><span class="status">Always in progress</span></div>
+</section>
+<section class="notebook" aria-label="Browse notes">
+  <div class="browse-header">
+    <h2>Explore the collection</h2>
+    <label class="search"><span class="sr-only">Search note titles and contents</span><input id="note-search" type="search" placeholder="Search notes…" data-index="{{ '/search.json' | relative_url }}" autocomplete="off"><span aria-hidden="true">⌕</span></label>
+  </div>
+  <p id="search-status" class="search-status" role="status" aria-live="polite"></p>
+  {% for topic in site.topics %}
+  <section class="topic-group" id="{{ topic[0] | slugify }}">
+    <div class="topic-heading"><h3>{{ topic[0] | escape }}</h3><span>{{ topic[1] | size }} notes</span></div>
+    <div class="notes-grid">
+      {% assign sorted_notes = topic[1] | sort_natural: 'title' %}
+      {% for note in sorted_notes %}
+      <a class="note-card" href="{{ note.url | relative_url }}" data-note-url="{{ note.url | relative_url }}" data-title="{{ note.title | downcase | escape }}">
+        <div class="card-top"><span class="note-kind">{% if note.empty %}Unwritten{% else %}Note{% endif %}</span><span class="card-arrow" aria-hidden="true">↗</span></div>
+        <h4>{{ note.title | escape }}</h4>
+        <p>{% if note.empty %}A topic to explore.{% else %}{{ note.content | markdownify | strip_html | normalize_whitespace | truncate: 130 | escape }}{% endif %}</p>
+      </a>
+      {% endfor %}
+    </div>
+  </section>
+  {% endfor %}
+  <p id="no-results" class="no-results" hidden>No notes match your search. Try another word.</p>
+</section>

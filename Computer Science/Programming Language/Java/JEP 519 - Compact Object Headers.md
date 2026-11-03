@@ -1,4 +1,5 @@
 ### 1. Traditional Object Header in Java
+
 ### 2. Memory impact and GC (Garbage Collector) Implications of Object Headers.
 ### 3. Exploring Object Layout with JOL (Java Object Layout)
 
