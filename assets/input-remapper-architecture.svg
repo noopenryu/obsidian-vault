@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 392" role="img" aria-labelledby="title desc">
+  <title id="title">input-remapper architecture</title>
+  <desc id="desc">Physical keyboard and mouse devices are grabbed by the input-remapperd daemon via evdev, remapped by the engine, and re-emitted through uinput virtual devices to Wayland applications. The TUI and CLI talk to the daemon over a Unix socket.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#43624b"/>
+    </marker>
+    <style>
+      .box { fill: #fdfcf9; stroke: #9eae96; stroke-width: 1.5; rx: 10; }
+      .box-accent { fill: #eef1e9; stroke: #43624b; stroke-width: 1.5; rx: 10; }
+      .t { font: 600 15px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #272c29; }
+      .s { font: 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #687166; }
+      .tag { font: 700 10px ui-monospace, SFMono-Regular, Consolas, monospace; fill: #43624b; letter-spacing: 1px; }
+      .line { stroke: #43624b; stroke-width: 2; fill: none; marker-end: url(#arrow); }
+      .line-soft { stroke: #9eae96; stroke-width: 1.5; fill: none; marker-end: url(#arrow); stroke-dasharray: 5 4; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="920" height="392" fill="#faf9f6"/>
+
+  <!-- Physical devices -->
+  <rect class="box" x="24" y="120" width="190" height="104" rx="10"/>
+  <text class="t" x="44" y="152">Physical devices</text>
+  <text class="s" x="44" y="176">mouse · keyboard</text>
+  <text class="s" x="44" y="196">USB / Bluetooth</text>
+  <text class="tag" x="44" y="216">/dev/input/event*</text>
+
+  <!-- Daemon -->
+  <rect class="box-accent" x="330" y="64" width="272" height="216" rx="10"/>
+  <text class="t" x="352" y="96">input-remapperd</text>
+  <text class="tag" x="352" y="116">SYSTEMD · UNPRIVILEGED USER</text>
+  <text class="s" x="352" y="146">1 · evdev grab (EVIOCGRAB)</text>
+  <text class="s" x="352" y="170">2 · RemapEngine — O(1) lookup</text>
+  <text class="s" x="352" y="194">3 · uinput virtual keyboard/mouse</text>
+  <text class="s" x="352" y="218">unmapped events pass through</text>
+  <text class="s" x="352" y="248">libudev hotplug · epoll loop</text>
+  <text class="s" x="352" y="268">YAML config · hot-reload</text>
+
+  <!-- Wayland apps -->
+  <rect class="box" x="706" y="120" width="190" height="104" rx="10"/>
+  <text class="t" x="726" y="152">Wayland apps</text>
+  <text class="s" x="726" y="176">GNOME · KDE · Sway</text>
+  <text class="s" x="726" y="196">Hyprland · any compositor</text>
+  <text class="tag" x="726" y="216">VIRTUAL DEVICES</text>
+
+  <!-- TUI / CLI -->
+  <rect class="box" x="330" y="316" width="272" height="56" rx="10"/>
+  <text class="t" x="352" y="340">input-remapper</text>
+  <text class="s" x="352" y="360">TUI + CLI — edit, capture, monitor</text>
+
+  <!-- Arrows -->
+  <path class="line" d="M214 172 L326 172"/>
+  <text class="s" x="232" y="162">events</text>
+  <path class="line" d="M602 172 L702 172"/>
+  <text class="s" x="624" y="162">remapped</text>
+  <path class="line-soft" d="M420 316 L420 284"/>
+  <path class="line-soft" d="M512 284 L512 316"/>
+  <text class="s" x="530" y="304">Unix socket IPC</text>
+  <text class="s" x="368" y="304">/run/input-remapper/daemon.sock</text>
+</svg>
