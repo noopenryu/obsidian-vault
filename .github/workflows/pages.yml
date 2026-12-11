@@ -28,13 +28,15 @@ jobs:
           JEKYLL_ENV: production
       - name: Check generated site
         run: python3 scripts/check_site.py
+      # Only main may publish the single GitHub Pages site; PRs and other
+      # branches only build/check the site above.
       - uses: actions/upload-pages-artifact@v3
-        if: github.event_name != 'pull_request'
+        if: github.ref == 'refs/heads/main'
         with:
           path: _site
 
   deploy:
-    if: github.event_name != 'pull_request'
+    if: github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
     permissions:
